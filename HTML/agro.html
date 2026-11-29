@@ -1,68 +1,71 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ETEMAR | Intelligence</title>
+<!DOCTYPE html> <!-- Define que o documento utiliza HTML5. -->
+<html lang="pt-BR"> <!-- Define o idioma como português brasileiro. -->
+<head> <!-- Inicia a seção de configurações da página. -->
+    <meta charset="UTF-8"> <!-- Define a codificação de caracteres. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> <!-- Configura a exibição em dispositivos móveis. -->
+    <title>ETEMAR | Intelligence</title> <!-- Define o título da página. -->
     
     <!-- Fontes Premium: DM Serif (Elegante) e Outfit (Moderna e Limpa) -->
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    #Importa as fontes DM Serif Display e Outfit do Google Fonts para utilização na aparência textual da página.
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    #Importa a biblioteca Chart.js para permitir a criação e exibição de gráficos na página.
+
     
-    <style>
-        :root {
+    <style> /* Inicia a seção de estilos CSS. */
+        :root { /* Define o elemento raiz do documento. */
             /* PALETA SUNDIAL / EARTHY AGRO */
             --bg-sand: #F9F6F0; /* Areia quente claro */
-            --card-white: #FFFFFF;
+            --card-white: #FFFFFF; /* Define a cor branca utilizada como fundo dos cartões da interface. */
             
             --pine-green: #1E3F33; /* Verde Pinheiro Escuro */
             --terracotta: #D95D39; /* Laranja/Barro queimado */
             --sun-yellow: #F4A261; /* Amarelo sol */
             
-            --text-dark: #2A363B;
-            --text-muted: #6B7A82;
+            --text-dark: #2A363B; /* Define a cor principal dos textos em tom escuro. */
+            --text-muted: #6B7A82; /* Define a cor dos textos secundários e informações complementares. */
             
-            --border-soft: #E8E3DA;
-            --radius-large: 24px;
-            --radius-pill: 50px;
+            --border-soft: #E8E3DA; /* Define a cor suave das bordas dos elementos. */
+            --radius-large: 24px; /* Define o arredondamento dos cantos dos elementos maiores. */
+            --radius-pill: 50px; /* Define o arredondamento para elementos em formato de pílula. */
             
-            --shadow-soft: 0 10px 30px rgba(30, 63, 51, 0.05);
-            --shadow-hover: 0 15px 35px rgba(217, 93, 57, 0.15);
+            --shadow-soft: 0 10px 30px rgba(30, 63, 51, 0.05); /* Define uma sombra suave para os elementos da interface. */
+            --shadow-hover: 0 15px 35px rgba(217, 93, 57, 0.15); /* Define a sombra aplicada aos elementos durante a interação do usuário. */
         }
 
-        html, body { max-width: 100vw; overflow-x: hidden; scroll-behavior: smooth; }
+        html, body { max-width: 100vw; overflow-x: hidden; scroll-behavior: smooth; } /* Limita a largura da página, impede a rolagem horizontal e habilita a rolagem suave. */
         
-        body { 
-            font-family: 'Outfit', sans-serif; 
-            background: var(--bg-sand); 
-            color: var(--text-dark); 
-            margin: 0; 
-            display: flex; 
-            height: 100vh; 
+        body { /* Define as configurações gerais de aparência e organização do corpo da página. */
+            font-family: 'Outfit', sans-serif; /* Define a fonte principal da página como Outfit, utilizando uma fonte genérica como alternativa. */
+            background: var(--bg-sand); /* Define a cor de fundo utilizando a variável global de tom areia. */
+            color: var(--text-dark); /* Define a cor padrão dos textos utilizando a variável global de tom escuro. */
+            margin: 0; /* Remove as margens externas padrão do navegador. */
+            display: flex; /* Ativa o modelo de layout Flexbox para organizar os elementos internos. */
+            height: 100vh; /* Define a altura do corpo da página como 100% da altura da janela do navegador. */
         }
         
-        /* SCROLLBAR INVISÍVEL/ELEGANTE */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #D0C9C0; border-radius: 10px; }
+        /* SCROLLBAR INVISÍVEL/ELEGANTE */ 
+        ::-webkit-scrollbar { width: 6px; } /* Define a largura da barra de rolagem em 6 pixels. */
+        ::-webkit-scrollbar-track { background: transparent; } /* Define o fundo da trilha da barra de rolagem como transparente. */
+        ::-webkit-scrollbar-thumb { background: #D0C9C0; border-radius: 10px; }  /* Define a cor e o arredondamento do indicador da barra de rolagem. */
         
         /* SIDEBAR FLUTUANTE (BENTO STYLE) */
-        .sidebar-container {
-            padding: 30px 0 30px 30px;
-            width: 280px;
-            box-sizing: border-box;
-            z-index: 100;
+        .sidebar-container { /* Define o contêiner responsável pela estrutura e organização da barra lateral. */
+            padding: 30px 0 30px 30px; /* Define os espaçamentos internos superior, direito, inferior e esquerdo. */
+            width: 280px; /* Define a largura da barra lateral em 280 pixels. */
+            box-sizing: border-box; /* Inclui o preenchimento e as bordas no cálculo da largura total do elemento. */
+            z-index: 100; /* Define a prioridade de sobreposição do elemento em relação a outros componentes da página. */
         }
 
-        .sidebar { 
-            background: var(--pine-green); 
-            color: #FFF; 
-            height: 100%;
-            border-radius: var(--radius-large);
-            padding: 40px 20px; 
-            display: flex;
-            flex-direction: column;
-            box-shadow: var(--shadow-soft);
+        .sidebar { /* Define a estrutura visual e o comportamento da barra lateral. */
+            background: var(--pine-green); /* Define a cor de fundo utilizando a variável global verde-pinho. */
+            color: #FFF; /* Define a cor branca para os textos e elementos internos. */
+            height: 100%; /* Define a altura do elemento como 100% da altura do contêiner pai. */
+            border-radius: var(--radius-large); /* Aplica bordas arredondadas utilizando a variável global de arredondamento. */
+            padding: 40px 20px; /* Define os espaçamentos internos de 40 pixels na vertical e 20 pixels na horizontal. */
+            display: flex; /* Ativa o modelo Flexbox para organizar os elementos internos. */
+            flex-direction: column; /* Organiza os elementos internos em uma coluna, um abaixo do outro. */
+            box-shadow: var(--shadow-soft); /* Aplica uma sombra suave utilizando a variável global de sombreamento. */
         }
 
         .logo { 
